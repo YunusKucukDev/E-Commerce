@@ -1,0 +1,17 @@
+﻿@using Entities.Models
+@model IQueryable<Category>
+@{
+    ViewData["Title"] = "Category";
+}
+
+
+
+<h1>Category Name</h1>
+<hr>
+
+@foreach (var category in Model)
+{
+    <p>@category.CategoryName</p>
+}
+
+

@@ -1,0 +1,34 @@
+@model ProductListViewModel
+@using Entities.Models
+@{
+    Layout = "_Layout";
+}
+
+<div class="row ">
+    <div class="col-md-2">
+        @(await Component.InvokeAsync("CategoryList"))  
+        @(await Component.InvokeAsync("ProductFilteredMenu")) 
+        <div products="" number="3"></div> 
+    </div>  
+    
+    <div class="col-md-10">
+        
+        <div class="row my-3">
+            @foreach (Product prd in Model.Products)
+            {
+                <partial name="_ProductCard" model="@prd" />
+            }
+        </div>
+
+        <div>
+            <div class="d-flex justify-content-center mt-4 gap-2">
+                <div page-model="@Model.Pagination"
+                     page-action="Index"
+                     page-class-enabled="true"
+                     page-class="btn"
+                     page-class-normal="btn-outline-dark"
+                     page-class-selected="btn-primary"></div>
+            </div>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,44 @@
+﻿<div class="card my-3">
+    <div class="card-header d-flex align-items-center">
+        <i class="fa fa-filter me-2"></i>
+        <h6 class="m-0">Filters</h6>
+    </div>
+
+    <div class="card-body">
+        <form asp-controller="Product" asp-action="Index" method="get">
+            <input type="hidden" name="categoryId" value="@(Context.Request.Query["categoryId"])" />
+
+            <!-- Search -->
+            <div class="mb-3">
+                <input type="text"
+                       name="SearchTerm"
+                       class="form-control"
+                       placeholder="Search..." />
+            </div>
+
+            <!-- Min - Max Price -->
+            <div class="row g-2 mb-3">
+                <div class="col-6">
+                    <input type="text"
+                           name="MinPrice"
+                           class="form-control"
+                           placeholder="Min Price"/>
+                </div>
+
+                <div class="col-6">
+                    <input type="text"
+                           name="MaxPrice"
+                           class="form-control"
+                           placeholder="Max Price"/>
+                </div>
+            </div>
+
+            <!-- Button -->
+            <div class="d-flex justify-content-center">
+                <button type="submit" class="btn btn-primary btn-sm px-3">
+                    Filter
+                </button>
+            </div>
+        </form>
+    </div>
+</div>

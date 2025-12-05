@@ -1,0 +1,31 @@
+﻿@{
+    var success = TempData["Success"]?.ToString();
+    var error = TempData["Error"]?.ToString();
+    var warning = TempData["Warning"]?.ToString();
+    var info = TempData["Info"]?.ToString();
+}
+
+@if (!string.IsNullOrEmpty(success))
+{
+    <div class="alert alert-success">
+        @success
+    </div>
+}
+else if (!string.IsNullOrEmpty(error))
+{
+    <div class="alert alert-danger">
+        @error
+    </div>
+}
+else if (!string.IsNullOrEmpty(warning))
+{
+    <div class="alert alert-warning">
+        @warning
+    </div>
+}
+else if (!string.IsNullOrEmpty(info))
+{
+    <div class="alert alert-info">
+        @info
+    </div>
+}

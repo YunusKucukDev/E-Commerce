@@ -1,0 +1,19 @@
+@model List<Employee>
+
+<div>
+    <div class="diplay-3 ">
+        <p>
+            index3
+        </p>
+
+    </div>
+
+    <div class="lead">
+        @foreach (Employee person in Model)
+        {
+            <p>
+                @person.FullName
+            </p>
+        }
+    </div>
+</div>

@@ -1,0 +1,56 @@
+﻿@using Entities.DTOs
+@using Entities.Models
+@model ProductDtoForUpdate
+
+<div class="text-center">
+	<div class="display-6">Create</div>
+</div>
+<hr>
+
+<div class="alert alert-danger" role="alert" asp-validation-summary="All"></div>
+
+<form method="post" asp-action="Update" enctype="multipart/form-data">
+
+	<input asp-for="ProductId" type="hidden" />
+
+	<div class="row my-5">
+		<div class="col">
+			<label asp-for="ProductName" class="mt-2"><b>Product Name</b></label>
+			<input type="text" class="form-control" placeholder="Product Name" aria-label="Product Name" asp-for="ProductName">
+		</div>
+		<div class="col">
+			<label asp-for="Price" class="mt-2"><b>Price(₺)</b></label>
+			<input type="text" class="form-control" placeholder="Price(₺)" aria-label="Price(₺)" asp-for="Price">
+		</div>
+	</div>
+	<div class="col mt-3 form-group">
+		<img class="rounded" src="@Model?.ImageUrl" width="150" alt="img" />
+	</div>
+
+	<div class="col  mt-3">
+		<label asp-for="ImageUrl"><b>Image Url</b></label>
+		<input type="file" name="file" class="form-control" placeholder="ImageUrl" aria-label="ImageUrl" asp-for="ImageUrl">
+	</div>
+	<div class="form-floating mt-3">
+		<textarea type="text" class="form-control" placeholder="Summary" aria-label="Summary" asp-for="Summary" style="height: 100px"></textarea>
+		<label asp-for="Summary">Enter Description...</label>
+	</div>
+	
+	<div class="col">
+		<label asp-for="CategoryId" class="mt-2"><b>Category</b></label>
+		<select class="form-control my-1" asp-items="@ViewBag.Categories" asp-for="CategoryId"> </select>
+	</div>
+	<div class="my-3 justify-content-center d-flex">
+		<div class=" mx-4 ">
+			<button type="submit" class="btn btn-warning" >
+				<i class="fa-solid fa-Update"></i>
+				Update
+			</button>
+			<a class="btn btn-outline-primary" asp-controller="Product" asp-action="Index">
+				<i class="fa-solid fa-list"></i>
+				Products
+			</a>
+		</div>
+
+	</div>
+</form>

@@ -1,0 +1,48 @@
+﻿@using Entities.Models
+@model IQueryable<Category>
+
+<div class="text-center">
+	<div class="display-6"><b>Category</b></div>
+
+	<partial name="_TempDataMessages"/>
+
+
+	<table class="table table-striped table-hover mt-5">
+		<thead>
+			<tr>
+				<th>Category Name</th>
+				<th>Operations</th>
+			</tr>
+		</thead>
+		<tbody>
+			@foreach (Category cat in Model)
+			{
+				<tr>
+					<td>@cat.CategoryName</td>
+					<td>
+						@*----------------------------Buttons---------------------------------------*@
+						<div class="btn-group">
+							<a class="btn btn-warning" asp-action="Update" asp-route-id="@cat.CategoryId">
+								<i class="fa-solid fa-edit"></i>
+								Update
+							</a>
+							<a class="btn btn-danger" asp-action="Delete" asp-route-id="@cat.CategoryId">
+								<i class="fa-solid fa-remove"></i>
+								Delete
+							</a>
+						</div>
+
+					</td>
+				</tr>
+			}
+		</tbody>
+	</table>
+
+	<div class="justify-content-end my-4">
+		<a class="btn btn-success" asp-controller="Category" asp-action="Create">
+			<i class="fa fa-plus"></i>
+			Create New Category
+		</a>
+	</div>
+</div>
+

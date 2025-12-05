@@ -1,0 +1,53 @@
+﻿<div class="row">
+
+    <div class="col-12 col-sm-6 col-md-4 mb-3">
+        <div class="card text-bg-danger text-center">
+            <div class="card-header">Products</div>
+            <div class="card-body">
+                <h5 class="card-title">Total Products</h5>
+                <h1>@await Component.InvokeAsync("ProductSummary")</h1>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-12 col-sm-6 col-md-4 mb-3">
+        <div class="card text-bg-dark text-center">
+            <div class="card-header">Categories</div>
+            <div class="card-body">
+                <h5 class="card-title">Total Categories</h5>
+                <h1>@await Component.InvokeAsync("CategorySummary")</h1>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-12 col-sm-6 col-md-4 mb-3">
+        <div class="card text-bg-danger text-center">
+            <div class="card-header">Orders</div>
+            <div class="card-body">
+                <h5 class="card-title">InProccess Orders</h5>
+                <h1>@await Component.InvokeAsync("OrderSummary")</h1>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-12 col-sm-6 col-md-4 mb-3">
+        <div class="card text-bg-danger text-center">
+            <div class="card-header">Users</div>
+            <div class="card-body">
+                <h5 class="card-title">Total of Users</h5>
+                <h1>@await Component.InvokeAsync("UserSummary")</h1>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-12 col-sm-6 col-md-4 mb-3">
+        <div class="card text-bg-danger text-center">
+            <div class="card-header"> Live Users  </div>
+            <div class="card-body">
+                <h5 class="card-title">Live Users in now</h5>
+                <h1>Live User</h1>
+            </div>
+        </div>
+    </div>
+
+</div>

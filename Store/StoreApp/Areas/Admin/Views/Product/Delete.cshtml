@@ -1,0 +1,41 @@
+﻿@using Entities.Models
+@model Product
+
+<div class="text-center">
+	<div class="display-6">Delete</div>
+</div>
+<hr>
+
+
+
+<form method="post" asp-action="Delete">
+
+	<input asp-for="ProductId" type="hidden" />
+
+	<div class="row my-5">
+
+
+		<div class="card text-center">
+			<div class="card-header">
+			</div>
+			<div class="card-body">
+				<h5 class="card-title">Ürünü silmek istediğinize emin misiniz ?</h5>
+				<div class="my-3 justify-content-center d-flex">
+					<div class=" mx-4 ">
+						<button type="submit" class="btn btn-warning">
+							<i class="fa-solid fa-remove"></i>
+							Delete
+						</button>
+						<a class="btn btn-outline-primary" asp-controller="Product" asp-action="Index">
+							<i class="fa-solid fa-list"></i>
+							Products
+						</a>
+					</div>
+				</div>
+			</div>
+		</div>
+
+
+		<div class="text-center"><p class="text-bg-danger">Ürünü silmek istediğinize emin misiniz ?</p> </div>
+
+</form>

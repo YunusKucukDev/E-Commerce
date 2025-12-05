@@ -1,0 +1,18 @@
+﻿@using Microsoft.AspNetCore.Identity
+@model IEnumerable<IdentityRole>
+
+<div class="text-center my-4">
+	<div class="display-6">
+		<b>Roles</b>
+	</div>
+</div>
+
+
+<ul class="list-group">
+	@foreach (var role in Model)
+	{
+		<li class="list-group-item text-center">@role.Name</li>
+	}
+</ul>
+
+

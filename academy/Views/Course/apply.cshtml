@@ -1,0 +1,48 @@
+<div class="text-center">
+    <h4>
+        Course Apply Form
+    </h4>
+</div>
+<form class="row g-3" method="post" asp-action="apply">
+
+
+    <div class="alert alert-light" role="alert" asp-validation-summary="All"></div> @*For Showing Alert message*@
+
+
+    <div class="col-md-6">
+        <label for="inputEmail4" class="form-label">Email</label>
+        <input name="Email" type="email" class="form-control" id="inputEmail4">
+    </div>
+    <div class="col-md-6">
+        <label for="text" class="form-label">First Name</label>
+        <input name="FirstName" type="text" class="form-control" id="text">
+    </div>
+    <div class="col-md-6">
+        <label for="lastName" class="form-label">Last Name</label>
+        <input name="LastName" type="text" class="form-control" id="lastName">
+    </div>
+
+    <div class="col-md-4">
+        <label for="age" class="form-label">Age</label>
+        <select name="Age" id="age" class="form-select">
+            @for (int i = 15; i <= 100; i++)
+            {
+                <option>@i</option>
+            }
+        </select>
+    </div>
+    <div class="col-md-4">
+        <label for="courseName">Course</label>
+        <select name="SelectedCourse" id="courseName" class="form-select" aria-label="Default select example">
+            <option selected>Pyhton</option>
+            <option value="JavaScript">JavaScript</option>
+            <option value="Asp.Net Freamwork">Asp.Net Freamwork</option>
+            <option value="Asp.Net MVC">Asp.Net MVC</option>
+        </select>
+    </div>
+
+    <div class="col-12">
+        <button type="submit" class="btn btn-primary">Sign in</button>
+        <a href="/" class="btn btn-warning">Home</a>
+    </div>
+</form>

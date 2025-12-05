@@ -1,0 +1,16 @@
+﻿@using Entities.Models
+@model IEnumerable<Category>
+
+<div>
+	<ul class="list-group my-3">
+		@foreach (var category in Model)
+		{
+			<li class="list-group-item">
+				<a asp-action="Index" asp-route-categoryId="@category.CategoryId">
+					@category.CategoryName
+				</a>
+				</li>
+		}
+	</ul>
+</div>
+

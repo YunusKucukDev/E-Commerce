@@ -1,0 +1,19 @@
+@model Cancidate
+
+
+<div class="container-fluid center">
+    <div class="card text-center">
+        <div class="card-header">
+            Congrulations @Model.FullName
+        </div>
+        <div class="card-body">
+            <h5 class="card-title">Your application has been <mark>accepted</mark> </h5>
+            <p class="card-text">Many thanks for your interest.</p>
+            <a asp-action="index" class="btn btn-primary">application</a>
+            <a href="/" class="btn btn-warning">home</a>
+        </div>
+        <div class="card-footer text-body-secondary">
+            you applied at : @Model.ApplyAt
+        </div>
+    </div>
+</div>

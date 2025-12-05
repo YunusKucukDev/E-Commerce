@@ -1,0 +1,56 @@
+﻿@using Entities.Models
+@model Product
+
+<div class="text-center">
+	<div class="display-6">Create</div>
+</div>
+<hr>
+
+
+<div class="alert alert-danger" role="alert" asp-validation-summary="All"></div>
+
+<form method="post" asp-action="Create" enctype="multipart/form-data">
+	<div class="row mt-5">
+
+		<div class="col">
+			<label asp-for="ProductName" class="mt-2"><b>Product Name</b></label>
+			<input type="text" class="form-control" placeholder="Product Name" aria-label="Product Name" asp-for="ProductName">
+		</div>
+
+		
+
+		<div class="col">
+			<label asp-for="Price" class="mt-2"><b>Price(₺) </b></label>
+			<input type="text" class="form-control" placeholder="Price(₺)" aria-label="Price(₺)" asp-for="Price">
+		</div>
+
+		
+	</div>
+	<div class="col  mt-3">
+		<label asp-for="ImageUrl"><b>Image Url</b></label>
+		<input type="file" name="file" class="form-control" placeholder="ImageUrl" aria-label="ImageUrl" asp-for="ImageUrl">
+	</div>
+	<div class="col">
+		<label asp-for="Summary" class="mt-2"><b>Summary </b></label>
+		<input type="text" class="form-control" placeholder="Summary" aria-label="Summary" asp-for="Summary">
+	</div>
+	<div class="col">
+		<label asp-for="CategoryId"><b>Category</b></label>
+		<select asp-for="CategoryId" asp-items="ViewBag.Categories" class="form-select"></select>
+
+	</div>
+
+	<div class="my-3 justify-content-center d-flex">
+		<div class=" mx-4 ">
+			<button type="submit" class="btn btn-warning" asp-controller="Product">
+				<i class="fa-solid fa-save"></i>
+				Save
+			</button>
+			<a class="btn btn-outline-primary" asp-controller="Product" asp-action="Index">
+				<i class="fa-solid fa-list"></i>
+				Products
+			</a>
+		</div>
+
+	</div>
+</form>

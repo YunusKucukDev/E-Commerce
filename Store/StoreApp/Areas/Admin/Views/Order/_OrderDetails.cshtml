@@ -1,0 +1,101 @@
+﻿@using Entities.Models
+@model Order
+@{
+	int count = 0;
+	var total = Model.Lines.Sum(c => c.Product.Price * c.Quantity);
+}
+
+
+<div class="row shadow my-3 bg-white rounded">
+	<!-- Left Side -->
+	<div class="col-md-3 border-end">
+		<div class="d-flex flex-column align-items-start my-4 mx-2">
+
+			<h4 class="fw-bold text-danger mb-3">
+				<i class="fa fa-address-book me-2"></i>
+				@Model.Name
+			</h4>
+
+			<p class="mb-1">
+				<i class="fa fa-map-marker-alt text-secondary me-2"></i>
+				@Model.Line1
+			</p>
+
+			@if (!string.IsNullOrWhiteSpace(Model.Line2))
+			{
+				<p class="mb-1">@Model.Line2</p>
+			}
+
+			@if (!string.IsNullOrWhiteSpace(Model.Line3))
+			{
+				<p class="mb-1">@Model.Line3</p>
+			}
+
+			<p class="mb-3">
+				<i class="fa fa-city text-secondary me-2"></i>
+				@Model.City
+			</p>
+
+			<div class="d-flex gap-2 mt-2">
+				<span class="badge bg-warning text-dark px-3 py-2">
+					Shipped
+				</span>
+
+				<span class="badge @(Model.Shipped ? "bg-success" : "bg-secondary") px-3 py-2">
+					@(Model.Shipped ? "Completed" : "In Progress")
+				</span>
+			</div>
+
+		</div>
+
+	</div>
+
+
+	<!-- Right Side -->
+	<div class="col-md-9">
+		<div class="d-flex flex-column align-items-center my-1 mx-2 w-100">
+			<h6 class="display-6  text-center w-100 mb-3 mt-1">
+				--Cart--
+			</h6>
+			<table class="table table-striped">
+				<thead>
+					<tr>
+						<th scope="col">#</th>
+						<th scope="col">Product Name</th>
+						<th scope="col">Product Quantity</th>
+						<th scope="col">Product Price</th>
+						<th scope="col"><span class="text-danger">Total Price</span></th>
+					</tr>
+				</thead>
+				<tbody>
+					
+					@foreach (var cartItem in Model.Lines)
+					{
+						<tr>
+							<th scope="row">@(count += 1) </th>
+							<td>@cartItem.Product.ProductName</td>
+							<td>@cartItem.Quantity</td>
+							<td>@cartItem.Product.Price.ToString("C2")</td>
+							<td><span class="text-danger">@((cartItem.Product.Price * cartItem.Quantity).ToString("C2", new System.Globalization.CultureInfo("tr-TR")))</span></td>
+						</tr>
+					}
+				</tbody>
+				<tfoot>
+						<tr>
+							<td colspan="4"><b>Total Order Price</b></td>
+							<td colspan="1"><span class="text-success">@total.ToString("C2")</span></td>
+						</tr>
+				</tfoot>
+			</table>
+
+			<div class="my-3">
+				<form asp-action="Complete" method="post">
+					<input type="hidden" name="id" value="@Model.OrderId" />
+					<button type="submit" class="btn btn-primary " disabled="@Model.Shipped">
+						Complete
+					</button>
+				</form>
+			</div>
+		</div>
+	</div>
+</div>
